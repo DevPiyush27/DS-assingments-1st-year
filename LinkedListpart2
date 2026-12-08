@@ -1,0 +1,19 @@
+// Singly linked list: insert at beginning and end, delete from beginning
+#include <iostream>
+using namespace std;
+struct Node { int data; Node* next; };
+void display(Node* head) {
+    for (Node* p = head; p; p = p->next) cout << p->data << " -> ";
+    cout << "NULL" << endl;
+}
+int main() {
+    Node* head = new Node{20, nullptr};
+    head = new Node{10, head};              // insert at beginning
+    Node* tail = head;
+    while (tail->next) tail = tail->next;
+    tail->next = new Node{30, nullptr};     // insert at end
+    display(head);
+    Node* temp = head; head = head->next; delete temp; // delete first
+    display(head);
+    return 0;
+}
