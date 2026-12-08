@@ -1,0 +1,13 @@
+// Variable declaration and initialization in C++
+#include <iostream>
+using namespace std;
+int main() {
+    int age;              // declaration
+    age = 18;             // initialization
+    float marks = 85.5;   // declaration + initialization
+    char grade = 'A';
+    cout << "Age: " << age << endl;
+    cout << "Marks: " << marks << endl;
+    cout << "Grade: " << grade << endl;
+    return 0;
+}
