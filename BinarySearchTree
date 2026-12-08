@@ -1,0 +1,22 @@
+// Binary search tree: insert and search
+#include <iostream>
+using namespace std;
+struct Node { int data; Node *left, *right; };
+Node* insert(Node* root, int d) {
+    if (!root) return new Node{d, nullptr, nullptr};
+    if (d < root->data) root->left = insert(root->left, d);
+    else if (d > root->data) root->right = insert(root->right, d);
+    return root;
+}
+bool search(Node* root, int key) {
+    if (!root) return false;
+    if (key == root->data) return true;
+    return key < root->data ? search(root->left, key) : search(root->right, key);
+}
+int main() {
+    Node* root = nullptr;
+    for (int v : {50, 30, 70, 20, 40, 60, 80}) root = insert(root, v);
+    cout << "Search 40: " << (search(root, 40) ? "Found" : "Not found") << endl;
+    cout << "Search 90: " << (search(root, 90) ? "Found" : "Not found") << endl;
+    return 0;
+}
